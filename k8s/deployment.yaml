@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-spring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-spring
+  template:
+    metadata:
+      labels:
+        app: demo-spring
+    spec:
+      containers:
+        - name: demo-spring
+          image: demo-spring:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/users
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/users
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
